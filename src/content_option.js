@@ -2,7 +2,7 @@ const logotext = "Kailas Rathod";
 
 const meta = {
   title: "Kailas Rathod | Mobile Application Developer",
-  description: "Kailas Rathod is a Mobile Application Developer with 5+ years of professional experience since July 2021. Skills include React Native, React, JavaScript, TypeScript, Redux, and REST API integration.",
+  description: "Kailas Rathod is a Mobile Application Developer with 5+ years of professional experience since July 2021. He has built 30+ live applications and worked on 17+ projects. Skills include React Native, React, JavaScript, TypeScript, Redux, and REST API integration.",
 };
 
 const introdata = {
@@ -12,8 +12,14 @@ const introdata = {
 
 const dataabout = {
   title: "A practical, product-minded developer",
-  aboutme: "I’m a Mobile Application Developer with 5+ years of professional experience, having started my career in July 2021. My technical toolkit includes React Native, React, Redux, JavaScript, TypeScript, HTML, CSS, and REST API integration. I’m interested in building user-focused mobile and web experiences and continuing to grow through thoughtful engineering and collaboration.",
+  aboutme: "I’m a Mobile Application Developer with 5+ years of professional experience, having started my career in July 2021. I have built 30+ applications that are live and worked on 17+ projects. My technical toolkit includes React Native, React, Redux, JavaScript, TypeScript, HTML, CSS, and REST API integration. I’m interested in building user-focused mobile and web experiences and continuing to grow through thoughtful engineering and collaboration.",
 };
+
+const achievements = [
+  { value: "30+", label: "Applications built and live" },
+  { value: "17+", label: "Projects worked on" },
+  { value: "5+", label: "Years of professional experience" },
+];
 
 const worktimeline = [
   {
@@ -52,4 +58,4 @@ const socialprofils = {
   linkedin: "https://linkedin.com/in/kailas-rathod",
 };
 
-export { meta, dataabout, dataportfolio, worktimeline, skills, services, introdata, contactConfig, socialprofils, logotext };
+export { meta, dataabout, dataportfolio, worktimeline, skills, services, introdata, contactConfig, socialprofils, logotext, achievements };
