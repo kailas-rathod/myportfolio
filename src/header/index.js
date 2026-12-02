@@ -45,7 +45,6 @@ const Headermain = () => {
                   <li className="menu_item"><Link onClick={closeMenu} to="/" className="my-3">Home</Link></li>
                   <li className="menu_item"><Link onClick={closeMenu} to="/portfolio" className="my-3">Portfolio</Link></li>
                   <li className="menu_item"><Link onClick={closeMenu} to="/about" className="my-3">About</Link></li>
-                  <li className="menu_item"><Link onClick={closeMenu} to="/resume" className="my-3">Resume</Link></li>
                   <li className="menu_item"><Link onClick={closeMenu} to="/contact" className="my-3">Contact</Link></li>
                 </ul>
               </div>
