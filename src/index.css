@@ -94,3 +94,23 @@ code {
 .color_sec {
     color: var(--secondary-color);
 }
+
+/* Accessibility: visible keyboard focus and motion preferences. */
+:focus-visible {
+    outline: 2px solid var(--text-color-3);
+    outline-offset: 4px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html:focus-within {
+        scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+}
