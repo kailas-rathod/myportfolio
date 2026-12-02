@@ -35,7 +35,7 @@ const services = [
   { title: "API integration", description: "Connecting application experiences to backend services with a focus on clear data flows and dependable user feedback." },
 ];
 
-const dataportfolio = [
+const dataportfolio = [];\n\n/* Add verified project case studies here when project names, descriptions, and public links are ready.\nconst dataportfolioExamples = [
   { img: "https://picsum.photos/400/?grayscale", description: "The wisdom of life consists in the elimination of non-essentials.", link: "#" },
   { img: "https://picsum.photos/400/800/?grayscale", description: "The wisdom of life consists in the elimination of non-essentials.", link: "#" },
   { img: "https://picsum.photos/400/?grayscale", description: "The wisdom of life consists in the elimination of non-essentials.", link: "#" },
