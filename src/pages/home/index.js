@@ -2,7 +2,7 @@ import React from "react";
 import "./style.css";
 import { Helmet, HelmetProvider } from "react-helmet-async";
 import { Link } from "react-router-dom";
-import { achievements, introdata, meta, skills, socialprofils, worktimeline } from "../../content_option";
+import { achievements, dataportfolio, introdata, meta, skills, socialprofils, worktimeline } from "../../content_option";
 
 export const Home = () => (
   <HelmetProvider>
@@ -85,9 +85,19 @@ export const Home = () => (
       <section className="reference-section">
         <div className="reference-section-row"><div><div className="reference-label">FEATURED PROJECTS</div><h2>My Projects</h2></div><Link to="/portfolio" className="reference-view-all">View Portfolio →</Link></div>
         <div className="reference-projects">
-          <article><div className="reference-project-art">{"</>"}</div><div className="reference-project-copy"><h3>Public GitHub Repositories</h3><p>Explore available source code and development work.</p><span>React · JavaScript · TypeScript</span><a href={socialprofils.github} target="_blank" rel="noopener noreferrer">Explore repositories ↗</a></div></article>
-          <article><div className="reference-project-art">▣</div><div className="reference-project-copy"><h3>Mobile Application Experience</h3><p>Professional experience in mobile application development. Public case studies can be added when approved for sharing.</p><span>React Native · REST APIs</span><Link to="/about">View experience ↗</Link></div></article>
-          <article><div className="reference-project-art">⌘</div><div className="reference-project-copy"><h3>Frontend Development</h3><p>Explore public repositories for available frontend code samples.</p><span>React · CSS · TypeScript</span><a href={socialprofils.github} target="_blank" rel="noopener noreferrer">View GitHub ↗</a></div></article>
+          {dataportfolio.map((data) => (
+            <article key={data.title}>
+              <div className={`reference-project-art project-visual--${data.visual}`} aria-hidden="true">
+                <span>{data.symbol}</span>
+              </div>
+              <div className="reference-project-copy">
+                <h3>{data.title}</h3>
+                <p>{data.description}</p>
+                <span>{data.tags.join(" · ")}</span>
+                <a href={data.link} target="_blank" rel="noopener noreferrer">{data.linkLabel} ↗</a>
+              </div>
+            </article>
+          ))}
         </div>
       </section>
 
