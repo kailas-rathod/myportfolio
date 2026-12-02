@@ -3,7 +3,7 @@ import "./style.css";
 import { Helmet, HelmetProvider } from "react-helmet-async";
 import { Container, Row, Col } from "react-bootstrap";
 import { Link } from "react-router-dom";
-import { dataportfolio, meta, skills, worktimeline } from "../../content_option";
+import { achievements, dataportfolio, meta, skills, worktimeline } from "../../content_option";
 
 export const Portfolio = () => {
   return (
@@ -22,6 +22,7 @@ export const Portfolio = () => {
             <p className="portfolio-role">Mobile Application Developer</p>
             <p className="portfolio-intro">
               Mobile Application Developer with 5+ years of professional experience since July 2021.
+              I have built 30+ applications that are live and worked on 17+ projects.
               Technical focus includes React Native, React, JavaScript, TypeScript, Redux, and REST API integration.
             </p>
             <div className="portfolio-contact-links">
@@ -36,12 +37,22 @@ export const Portfolio = () => {
           </Col>
         </Row>
 
+        <section className="portfolio-achievements" aria-label="Career highlights">
+          {achievements.map((item) => (
+            <article className="portfolio-achievement" key={item.label}>
+              <strong>{item.value}</strong>
+              <span>{item.label}</span>
+            </article>
+          ))}
+        </section>
+
         <section className="portfolio-resume-section">
           <h2>Professional Summary</h2>
           <p>
             Mobile Application Developer at Shapoorji Pallonji Finance Private Limited,
-            with professional experience beginning in July 2021. Focused on mobile and
-            frontend application development and building user-focused digital experiences.
+            with professional experience beginning in July 2021. Built 30+ applications
+            that are live and worked on 17+ projects, with a focus on mobile and frontend
+            application development and user-focused digital experiences.
           </p>
         </section>
 
