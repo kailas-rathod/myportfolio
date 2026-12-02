@@ -7,20 +7,20 @@ import { ContactUs } from "../pages/contact";
 import { About } from "../pages/about";
 import { Socialicons } from "../components/socialicons";
 import { CSSTransition, TransitionGroup } from "react-transition-group";
-import AdminLogin from "../pages/admin/Login";
-import AdminDashboard from "../pages/admin/Dashboard";
-import ProtectedAdminRoute from "../pages/admin/ProtectedAdminRoute";
 
 const AnimatedRoutes = withRouter(({ location }) => (
   <TransitionGroup>
-    <CSSTransition key={location.key} timeout={{ enter: 400, exit: 400 }} classNames="page" unmountOnExit>
+    <CSSTransition
+      key={location.key}
+      timeout={{ enter: 400, exit: 400 }}
+      classNames="page"
+      unmountOnExit
+    >
       <Routes location={location}>
         <Route path="/" element={<Home />} />
         <Route path="/about" element={<About />} />
         <Route path="/portfolio" element={<Portfolio />} />
         <Route path="/contact" element={<ContactUs />} />
-        <Route path="/admin/login" element={<AdminLogin />} />
-        <Route path="/admin" element={<ProtectedAdminRoute><AdminDashboard /></ProtectedAdminRoute>} />
         <Route path="*" element={<Home />} />
       </Routes>
     </CSSTransition>
@@ -28,7 +28,12 @@ const AnimatedRoutes = withRouter(({ location }) => (
 ));
 
 function AppRoutes() {
-  return <div className="s_c"><AnimatedRoutes /><Socialicons /></div>;
+  return (
+    <div className="s_c">
+      <AnimatedRoutes />
+      <Socialicons />
+    </div>
+  );
 }
 
 export default AppRoutes;
