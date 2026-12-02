@@ -2,7 +2,7 @@ import React from "react";
 import "./style.css";
 import { Helmet, HelmetProvider } from "react-helmet-async";
 import { Link } from "react-router-dom";
-import { introdata, meta, skills, socialprofils, worktimeline } from "../../content_option";
+import { achievements, introdata, meta, skills, socialprofils, worktimeline } from "../../content_option";
 
 export const Home = () => (
   <HelmetProvider>
@@ -44,8 +44,17 @@ export const Home = () => (
             </code>
             <div className="reference-code-footer"><span /> Building user-focused applications</div>
           </div>
-          <span className="reference-float">5+ years of experience</span>
+          <span className="reference-float">30+ live applications</span>
         </div>
+      </section>
+
+      <section className="reference-achievements" aria-label="Career highlights">
+        {achievements.map((item) => (
+          <article className="reference-achievement" key={item.label}>
+            <strong>{item.value}</strong>
+            <span>{item.label}</span>
+          </article>
+        ))}
       </section>
 
       <section className="reference-section reference-experience">
