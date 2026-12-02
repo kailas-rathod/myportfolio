@@ -9,6 +9,8 @@ import { achievements, dataportfolio, meta, skills, socialprofils, worktimeline,
 
 const initialForm = { name: "", email: "", message: "", website: "" };
 
+const portfolioPreviewUrl = `${process.env.PUBLIC_URL || ""}/portfolio?preview=1`;
+
 const skillIcons = {
   "React Native": <SiReact />,
   React: <SiReact />,
@@ -96,7 +98,7 @@ export const Home = () => {
               <div className="ph-portrait-glow" />
               <div className="ph-device-hint">LIVE PORTFOLIO PREVIEW</div>
               <div className="ph-iphone" role="button" tabIndex={0} aria-label="Open interactive portfolio app preview" onClick={() => setAppPreviewOpen(true)} onKeyDown={(event) => { if (event.key === "Enter" || event.key === " ") { event.preventDefault(); setAppPreviewOpen(true); } }}>
-                <div className="ph-iphone-frame"><div className="ph-iphone-island" /><div className="ph-iphone-screen"><iframe src="/portfolio?preview=1" title="Live portfolio preview inside iPhone mockup" tabIndex={-1} loading="lazy" /></div></div>
+                <div className="ph-iphone-frame"><div className="ph-iphone-island" /><div className="ph-iphone-screen"><iframe src={portfolioPreviewUrl} title="Live portfolio preview inside iPhone mockup" tabIndex={-1} loading="lazy" /></div></div>
               </div>
             </div>
           </div>
@@ -175,7 +177,7 @@ export const Home = () => {
           <div className="ph-app-modal-backdrop" role="presentation" onMouseDown={(event) => { if (event.target === event.currentTarget) setAppPreviewOpen(false); }}>
             <section className="ph-app-modal" role="dialog" aria-modal="true" aria-labelledby="ph-app-modal-title">
               <header className="ph-app-modal-header"><div><span>INTERACTIVE EXPERIENCE</span><h2 id="ph-app-modal-title">Kailas Rathod — Portfolio App</h2></div><button type="button" className="ph-app-modal-close" onClick={() => setAppPreviewOpen(false)} aria-label="Close app preview">×</button></header>
-              <div className="ph-app-modal-content"><iframe src="/portfolio?preview=1" title="Interactive portfolio app preview" /></div>
+              <div className="ph-app-modal-content"><iframe src={portfolioPreviewUrl} title="Interactive portfolio app preview" /></div>
             </section>
           </div>
         )}
