@@ -2,13 +2,7 @@ import React from "react";
 import "./style.css";
 import { Helmet, HelmetProvider } from "react-helmet-async";
 import { Container, Row, Col } from "react-bootstrap";
-import {
-  dataabout,
-  meta,
-  worktimeline,
-  skills,
-  services,
-} from "../../content_option";
+import { dataabout, meta, worktimeline, skills, services } from "../../content_option";
 
 export const About = () => {
   return (
@@ -16,7 +10,7 @@ export const About = () => {
       <Container className="About-header">
         <Helmet>
           <meta charSet="utf-8" />
-          <title> About | {meta.title}</title>
+          <title>About | {meta.title}</title>
           <meta name="description" content={meta.description} />
         </Helmet>
         <Row className="mb-5 mt-3 pt-md-3">
@@ -26,72 +20,41 @@ export const About = () => {
           </Col>
         </Row>
         <Row className="sec_sp">
-          <Col lg="5">
-            <h3 className="color_sec py-4">{dataabout.title}</h3>
-          </Col>
-          <Col lg="7" className="d-flex align-items-center">
-            <div>
-              <p>{dataabout.aboutme}</p>
-            </div>
-          </Col>
+          <Col lg="5"><h3 className="color_sec py-4">{dataabout.title}</h3></Col>
+          <Col lg="7" className="d-flex align-items-center"><div><p>{dataabout.aboutme}</p></div></Col>
         </Row>
         {worktimeline.length > 0 && (
           <Row className="sec_sp">
-            <Col lg="5">
-              <h3 className="color_sec py-4">Experience</h3>
-            </Col>
+            <Col lg="5"><h3 className="color_sec py-4">Professional experience</h3></Col>
             <Col lg="7">
-              <table className="table caption-top">
-                <tbody>
-                  {worktimeline.map((data, i) => (
-                    <tr key={i}>
-                      <th scope="row">{data.jobtitle}</th>
-                      <td>{data.where}</td>
-                      <td>{data.date}</td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
+              {worktimeline.map((data, i) => (
+                <article className="service_ py-4" key={i}>
+                  <h5 className="service__title">{data.where}</h5>
+                  <p className="service_desc">{data.jobtitle} · {data.date}</p>
+                </article>
+              ))}
             </Col>
           </Row>
         )}
         <Row className="sec_sp">
-          <Col lg="5">
-            <h3 className="color_sec py-4">Skills</h3>
-          </Col>
+          <Col lg="5"><h3 className="color_sec py-4">Technical skills</h3></Col>
           <Col lg="7">
-            {skills.map((data, i) => {
-              return (
-                <div key={i}>
-                  <h3 className="progress-title">{data.name}</h3>
-                  <div className="progress">
-                    <div
-                      className="progress-bar"
-                      style={{
-                        width: `${data.value}%`,
-                      }}
-                    >
-                      <div className="progress-value">{data.value}%</div>
-                    </div>
-                  </div>
-                </div>
-              );
-            })}
+            <div className="d-flex flex-wrap" style={{ gap: "0.65rem" }}>
+              {skills.map((data) => (
+                <span className="badge rounded-pill border px-3 py-2" key={data.name}>{data.name}</span>
+              ))}
+            </div>
           </Col>
         </Row>
         <Row className="sec_sp">
-          <Col lang="5">
-            <h3 className="color_sec py-4">services</h3>
-          </Col>
+          <Col lg="5"><h3 className="color_sec py-4">What I work on</h3></Col>
           <Col lg="7">
-            {services.map((data, i) => {
-              return (
-                <div className="service_ py-4" key={i}>
-                  <h5 className="service__title">{data.title}</h5>
-                  <p className="service_desc">{data.description}</p>
-                </div>
-              );
-            })}
+            {services.map((data, i) => (
+              <div className="service_ py-4" key={i}>
+                <h5 className="service__title">{data.title}</h5>
+                <p className="service_desc">{data.description}</p>
+              </div>
+            ))}
           </Col>
         </Row>
       </Container>
