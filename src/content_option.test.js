@@ -1,4 +1,4 @@
-import { contactConfig, skills, socialprofils, worktimeline } from "./content_option";
+import { achievements, contactConfig, skills, socialprofils, worktimeline } from "./content_option";
 
 describe("portfolio content quality", () => {
   test("uses the confirmed professional role and employer", () => {
@@ -29,6 +29,14 @@ describe("portfolio content quality", () => {
     expect(contactConfig.YOUR_EMAIL).toBe("kailas.rathod@yahoo.com");
     expect(socialprofils.github).toBe("https://github.com/kailas-rathod");
     expect(socialprofils.linkedin).toBe("https://linkedin.com/in/kailas-rathod");
+  });
+
+  test("publishes the user-confirmed application and project achievements", () => {
+    expect(achievements).toEqual([
+      { value: "30+", label: "Applications built and live" },
+      { value: "17+", label: "Projects worked on" },
+      { value: "5+", label: "Years of professional experience" },
+    ]);
   });
 
   test("does not expose an unconfirmed phone number", () => {
