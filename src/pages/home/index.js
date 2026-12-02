@@ -3,9 +3,9 @@ import * as emailjs from "emailjs-com";
 import "./style.css";
 import { Helmet, HelmetProvider } from "react-helmet-async";
 import { Link } from "react-router-dom";
-import { FaGithub, FaLinkedinIn, FaEnvelope, FaMapMarkerAlt, FaBriefcase, FaCheck, FaArrowRight, FaExternalLinkAlt } from "react-icons/fa";
+import { FaGithub, FaLinkedinIn, FaEnvelope, FaMapMarkerAlt, FaBriefcase, FaArrowRight, FaExternalLinkAlt } from "react-icons/fa";
 import { SiReact, SiJavascript, SiTypescript, SiRedux, SiHtml5, SiCss3 } from "react-icons/si";
-import { dataportfolio, meta, skills, socialprofils, worktimeline, contactConfig } from "../../content_option";
+import { achievements, dataportfolio, meta, skills, socialprofils, worktimeline, contactConfig } from "../../content_option";
 
 const asset = (name) => `${process.env.PUBLIC_URL || ""}/assets/${name}`;
 const initialForm = { name: "", email: "", message: "", website: "" };
@@ -87,10 +87,12 @@ export const Home = () => {
             </div>
             <div className="ph-portrait-wrap">
               <div className="ph-portrait-glow" />
-              <img className="ph-portrait" src={asset("portrait.webp")} alt="Kailas Rathod" />
+              <div className="ph-portrait-placeholder" role="img" aria-label="Developer illustration placeholder"><div className="ph-code-card"><span>const developer</span><code>role: "Mobile Developer"</code><code>stack: ["React Native", "React"]</code></div></div>
             </div>
           </div>
         </section>
+
+        <section className="ph-achievements" aria-label="Career highlights"><div className="ph-wrap ph-achievement-grid">{achievements.map((item) => <article className="ph-achievement" key={item.label}><strong>{item.value}</strong><span>{item.label}</span></article>)}</div></section>
 
         <section className="ph-section ph-experience">
           <div className="ph-wrap">
@@ -103,11 +105,7 @@ export const Home = () => {
                 <div className="ph-job-main">
                   <h3>{role.where}</h3><p>{role.jobtitle}</p><strong>{role.date}</strong>
                 </div>
-                <ul>
-                  <li><FaCheck /> Develop and maintain mobile applications</li>
-                  <li><FaCheck /> Collaborate with cross-functional teams</li>
-                  <li><FaCheck /> Improve performance and user experience</li>
-                </ul>
+
               </div>
             ))}
           </div>
@@ -127,9 +125,9 @@ export const Home = () => {
           <div className="ph-wrap">
             <div className="ph-project-heading"><div><div className="ph-eyebrow">FEATURED PROJECTS</div><h2 className="ph-title">My Projects</h2></div><Link to="/portfolio">View All Projects <FaArrowRight /></Link></div>
             <div className="ph-projects">
-              {dataportfolio.map((item, index) => (
+              {dataportfolio.map((item) => (
                 <article className="ph-project" key={item.title}>
-                  <div className="ph-project-image"><img src={asset(`project${index + 1}.webp`)} alt="" loading="lazy" /></div>
+                  <div className={"ph-project-image ph-project-art project-visual--" + item.visual} aria-label={item.visualLabel}><span>{item.symbol}</span><small>{item.visualLabel}</small></div>
                   <div className="ph-project-body">
                     <a className="ph-project-open" href={item.link} target="_blank" rel="noopener noreferrer" aria-label={`Open ${item.title}`}><FaExternalLinkAlt /></a>
                     <h3>{item.title}</h3><p>{item.description}</p>
