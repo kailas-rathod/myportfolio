@@ -19,19 +19,25 @@ export const Portfolio = () => {
             <hr className="t_border my-4 ml-0 text-left" />
           </Col>
         </Row>
-        <div className="mb-5 po_items_ho">
-          {dataportfolio.map((data, i) => (
-            <div key={data.link && data.link !== "#" ? data.link : i} className="po_item">
-              <img src={data.img} alt={data.description || `Portfolio project ${i + 1}`} loading="lazy" />
-              <div className="content">
-                <p>{data.description}</p>
-                {data.link && data.link !== "#" ? (
-                  <a href={data.link} target="_blank" rel="noopener noreferrer">View project</a>
-                ) : null}
+        {dataportfolio.length > 0 ? (
+          <div className="mb-5 po_items_ho">
+            {dataportfolio.map((data, i) => (
+              <div key={data.link || i} className="po_item">
+                <img src={data.img} alt={data.description || `Portfolio project ${i + 1}`} loading="lazy" />
+                <div className="content">
+                  <p>{data.description}</p>
+                  {data.link && data.link !== "#" ? (
+                    <a href={data.link} target="_blank" rel="noopener noreferrer">View project</a>
+                  ) : null}
+                </div>
               </div>
-            </div>
-          ))}
-        </div>
+            ))}
+          </div>
+        ) : (
+          <p className="portfolio-empty mb-5" role="status">
+            Project showcases are being updated. Please check back soon.
+          </p>
+        )}
       </Container>
     </HelmetProvider>
   );
