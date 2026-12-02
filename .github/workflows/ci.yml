@@ -4,7 +4,7 @@ on:
   pull_request:
     branches: [main]
   push:
-    branches: [main, security/firebase-admin-and-contact-fixes]
+    branches: [main, security/firebase-admin-and-contact-fixes, part-5-final-quality-review]
 
 permissions:
   contents: read

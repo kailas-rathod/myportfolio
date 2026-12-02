@@ -42,7 +42,9 @@ body {
   font-family: Inter, "Segoe UI", Roboto, Arial, sans-serif;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
-  padding-top: 60px;
+  /* The fixed header is followed by .reference-header-spacer in the app shell.
+     Do not add a second body offset or every page starts too far below the nav. */
+  padding-top: 0;
   border: 0;
   transition: background-color .25s ease, color .25s ease;
 }
@@ -72,7 +74,6 @@ code { font-family: "SFMono-Regular", Consolas, "Liberation Mono", monospace; }
 [data-theme="light"] .pro-floating-tag { background: #e2f4e9; border-color: #b6dfc5; color: #17623f; }
 
 @media (max-width: 600px) {
-  body { padding-top: 56px; }
   .container, .container-fluid { padding-left: 18px; padding-right: 18px; }
   .section-title { font-size: clamp(30px, 9vw, 40px); }
 }

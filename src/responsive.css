@@ -1,0 +1,146 @@
+/* Responsive quality pass: shared rules for phone, tablet, laptop and wide desktop. */
+*, *::before, *::after { box-sizing: border-box; }
+html { max-width: 100%; overflow-x: clip; }
+body { max-width: 100%; overflow-x: clip; }
+#root, .s_c, main { min-width: 0; }
+img, svg, video, canvas { max-width: 100%; }
+button, input, select, textarea { font: inherit; }
+a, button { -webkit-tap-highlight-color: transparent; }
+a { overflow-wrap: anywhere; }
+:focus-visible { scroll-margin-block: 90px; }
+
+.reference-home,
+.about-reference,
+.professional-portfolio {
+  min-width: 0;
+}
+.reference-home { width: min(1160px, calc(100% - 48px)); }
+.about-reference { width: min(1120px, calc(100% - 48px)); margin-inline: auto; }
+.professional-portfolio { width: min(1120px, calc(100% - 48px)); margin-inline: auto; }
+.contact-page > .container { max-width: 1120px; }
+.reference-projects article,
+.po_item,
+.contact-details-card,
+.contact-form-card,
+.experience-card,
+.about-focus-card,
+.about-skill-card { min-width: 0; }
+.reference-project-copy p,
+.po_item .content p,
+.experience-company,
+.contact-method a { overflow-wrap: anywhere; }
+
+/* Large desktop and laptop */
+@media (min-width: 1200px) {
+  .reference-home { padding-top: 48px; }
+  .reference-hero { gap: clamp(32px, 4vw, 64px); }
+  .reference-section { padding-block: 38px; }
+  .reference-projects { gap: 20px; }
+  .professional-portfolio, .about-reference { padding-top: 64px; }
+}
+
+/* Tablet: keep content balanced without squeezing cards or form controls. */
+@media (min-width: 768px) and (max-width: 1024px) {
+  .reference-home { width: calc(100% - 56px); }
+  .reference-hero { grid-template-columns: minmax(0, 1.05fr) minmax(0, .95fr); gap: 22px; }
+  .reference-hero h1 { font-size: clamp(44px, 6vw, 62px); }
+  .reference-visual { min-width: 0; min-height: 300px; }
+  .reference-code-window { width: min(100%, 360px); }
+  .reference-job { grid-template-columns: 52px minmax(0, 1fr); gap: 14px; }
+  .reference-job ul { grid-column: 2; }
+  .reference-skills { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .reference-projects { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .reference-contact { gap: 20px; }
+  .about-reference, .professional-portfolio { width: calc(100% - 56px); }
+  .about-skill-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .about-focus-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .po_items_ho { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .contact-page > .container { width: calc(100% - 40px); max-width: 960px; }
+  .contact-details-card, .contact-form-card { padding: 24px 20px; }
+  .contact__form .row > .form-group { flex: 0 0 100%; max-width: 100%; }
+}
+
+/* Phones and narrow tablets: single-column reading flow and comfortable touch targets. */
+@media (max-width: 767px) {
+  .reference-home { width: calc(100% - 32px); padding: 28px 0 42px; }
+  .reference-hero { grid-template-columns: minmax(0, 1fr); gap: 8px; padding: 16px 0 30px; }
+  .reference-hero-copy { min-width: 0; }
+  .reference-hero h1 { font-size: clamp(42px, 11vw, 56px); }
+  .reference-hero h2 { max-width: 34ch; line-height: 1.45; }
+  .reference-hero-copy > p { font-size: 14px; }
+  .reference-actions { gap: 10px; }
+  .reference-btn { min-height: 44px; padding-inline: 15px; }
+  .reference-visual { min-height: 270px; margin-top: 4px; }
+  .reference-code-window { width: min(100%, 420px); transform: none; }
+  .reference-code-window code { font-size: clamp(10px, 2.7vw, 12px); }
+  .reference-float { right: 0; bottom: 0; }
+  .reference-achievements { grid-template-columns: minmax(0, 1fr); }
+  .reference-job { grid-template-columns: 44px minmax(0, 1fr); gap: 12px; }
+  .reference-job ul { grid-column: 1 / -1; padding: 12px 0 0 18px; border-left: 0; border-top: 1px solid var(--border-color); }
+  .reference-skills { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 9px; }
+  .reference-skill { min-height: 82px; padding: 10px 6px; }
+  .reference-skill span { font-size: 11px; }
+  .reference-projects { grid-template-columns: minmax(0, 1fr); gap: 12px; }
+  .reference-project-art { min-height: 125px; }
+  .reference-contact { grid-template-columns: minmax(0, 1fr); gap: 16px; }
+  .reference-section-row { align-items: flex-start; }
+  .reference-section-row h2 { line-height: 1.2; }
+
+  .about-reference, .professional-portfolio { width: calc(100% - 32px); padding-top: 44px; padding-bottom: 44px; }
+  .about-reference > .row, .professional-portfolio > .row { margin-top: 0 !important; }
+  .about-intro-row { row-gap: 18px; }
+  .about-skill-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 9px; }
+  .about-focus-grid { grid-template-columns: minmax(0, 1fr); }
+  .experience-card { padding: 18px; }
+  .po_items_ho { grid-template-columns: minmax(0, 1fr); gap: 14px; }
+  .po_item { min-height: 0; }
+  .project-visual { min-height: 150px; }
+  .portfolio-achievements { grid-template-columns: minmax(0, 1fr); }
+  .portfolio-contact-links { gap: 10px 16px; }
+  .portfolio-resume-section { padding-block: 22px; }
+  .portfolio-skills { gap: 7px; }
+  .portfolio-skills li { max-width: 100%; overflow-wrap: anywhere; }
+
+  .contact-page { padding: 34px 0 54px; }
+  .contact-page > .container { width: calc(100% - 32px); padding-inline: 0; }
+  .contact-layout { row-gap: 16px; }
+  .contact-details-card, .contact-form-card { height: auto; padding: 20px 16px; }
+  .contact-method { align-items: flex-start; gap: 11px; }
+  .contact-method a { font-size: 13px; }
+  .contact__form .form-control { min-height: 48px; font-size: 16px; }
+  .contact__form textarea.form-control { min-height: 140px; }
+  .contact__form button.btn.ac_btn { width: 100%; min-height: 48px; }
+
+  .reference-header-inner { min-width: 0; }
+  .reference-brand { min-width: 0; }
+  .reference-brand span { overflow: hidden; text-overflow: ellipsis; }
+  .reference-header-actions { flex: 0 0 auto; gap: 8px; }
+  .reference-header .theme-toggle,
+  .reference-menu-button { width: 44px; height: 44px; min-width: 44px; min-height: 44px; }
+  .reference-nav { max-height: calc(100dvh - 76px); overflow-y: auto; }
+  .site-footer-links { gap: 14px 18px; }
+}
+
+/* Very small phones */
+@media (max-width: 380px) {
+  .reference-home, .about-reference, .professional-portfolio { width: calc(100% - 26px); }
+  .reference-brand { font-size: 10px; }
+  .reference-brand strong { font-size: 21px; }
+  .reference-header-actions { gap: 5px; }
+  .reference-header .theme-toggle,
+  .reference-menu-button { width: 40px; height: 40px; min-width: 40px; min-height: 40px; }
+  .reference-hero h1 { font-size: 40px; }
+  .reference-actions { align-items: stretch; }
+  .reference-actions .reference-btn { flex: 1 1 100%; }
+  .reference-skills { gap: 7px; }
+  .reference-skill span { font-size: 10px; }
+  .portfolio-contact-links { flex-direction: column; align-items: flex-start; }
+}
+
+/* Honor reduced-motion preferences across shared page transitions and card effects. */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .page-enter-active, .page-exit-active { transition: none !important; }
+  .reference-projects article, .reference-skill, .po_item, .about-skill-card { transition: none !important; }
+  .reference-projects article:hover, .reference-skill:hover, .po_item:hover, .about-skill-card:hover { transform: none !important; }
+}
