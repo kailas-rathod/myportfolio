@@ -45,3 +45,32 @@ button.btn.ac_btn:hover {
 }
 .contact-honeypot{position:absolute!important;left:-10000px!important;width:1px!important;height:1px!important;overflow:hidden!important}
 .contact__form button:disabled{opacity:.65;cursor:wait}
+
+
+.contact__form {
+    padding: clamp(1.25rem, 3vw, 2rem);
+    border: 1px solid rgb(154 169 189 / 22%);
+    border-radius: 8px;
+    background: var(--surface-color);
+}
+.contact__form .form-control {
+    border: 1px solid rgb(154 169 189 / 32%);
+    border-radius: 4px !important;
+    padding: 1rem .9rem;
+    transition: border-color .2s ease, box-shadow .2s ease;
+}
+.contact__form .form-control:focus {
+    border-color: var(--accent-color);
+    box-shadow: 0 0 0 3px rgb(98 214 197 / 14%);
+}
+.contact__form textarea.form-control { min-height: 150px; }
+.contact__form button.btn.ac_btn {
+    min-width: 150px;
+    padding: .8rem 1.4rem;
+    border: 0;
+    border-radius: 4px;
+    background: var(--accent-color);
+    color: #07131d;
+    font-weight: 700;
+}
+.contact__form button.btn.ac_btn:hover { color: #07131d; transform: translateY(-2px); }
