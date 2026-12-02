@@ -3,7 +3,7 @@ import "./style.css";
 import { Helmet, HelmetProvider } from "react-helmet-async";
 import { Container, Row, Col } from "react-bootstrap";
 import { Link } from "react-router-dom";
-import { dataportfolio, meta } from "../../content_option";
+import { dataportfolio, meta, skills, worktimeline } from "../../content_option";
 
 export const Portfolio = () => {
   return (
@@ -11,43 +11,100 @@ export const Portfolio = () => {
       <Container className="About-header professional-portfolio">
         <Helmet>
           <meta charSet="utf-8" />
-          <title>Selected Work | {meta.title}</title>
+          <title>Portfolio | {meta.title}</title>
           <meta name="description" content={meta.description} />
         </Helmet>
+
         <Row className="mb-5 mt-3 pt-md-3">
           <Col lg="8">
-            <p className="portfolio-eyebrow">PROJECTS & CASE STUDIES</p>
-            <h1 className="display-4 mb-4">Selected work</h1>
-            <p className="portfolio-intro">A look at the applications and interfaces I build, the problems I enjoy solving, and the technologies I use.</p>
+            <p className="portfolio-eyebrow">PROFILE & SELECTED WORK</p>
+            <h1 className="display-4 mb-4">Kailas Rathod</h1>
+            <p className="portfolio-role">Mobile Application Developer</p>
+            <p className="portfolio-intro">
+              Mobile Application Developer with 5+ years of professional experience since July 2021.
+              Technical focus includes React Native, React, JavaScript, TypeScript, Redux, and REST API integration.
+            </p>
+            <div className="portfolio-contact-links">
+              <a href="mailto:kailas.rathod@yahoo.com">kailas.rathod@yahoo.com</a>
+              <a href="https://linkedin.com/in/kailas-rathod" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+              <a href="https://github.com/kailas-rathod" target="_blank" rel="noopener noreferrer">GitHub</a>
+            </div>
+            <button type="button" className="portfolio-print-button" onClick={() => window.print()}>
+              Print / Save as PDF
+            </button>
             <hr className="t_border my-4 ml-0 text-left" />
           </Col>
         </Row>
-        {dataportfolio.length > 0 ? (
-          <div className="mb-5 po_items_ho">
-            {dataportfolio.map((data, i) => (
-              <article key={data.link && data.link !== "#" ? data.link : i} className="po_item">
-                {data.img ? <img src={data.img} alt={data.title || data.description || `Project ${i + 1}`} loading="lazy" /> : null}
-                <div className="content">
-                  {data.title ? <h2>{data.title}</h2> : null}
-                  <p>{data.description}</p>
-                  {data.link && data.link !== "#" ? (
-                    <a href={data.link} target="_blank" rel="noopener noreferrer">View project ↗</a>
-                  ) : null}
-                </div>
-              </article>
-            ))}
-          </div>
-        ) : (
-          <section className="portfolio-empty">
-            <span className="portfolio-empty-index">01 / SELECTED WORK</span>
-            <h2>Thoughtful work is worth sharing.</h2>
-            <p>Project case studies will appear here when verified project details and public links are ready. In the meantime, explore my technical background or get in touch.</p>
-            <div className="portfolio-empty-actions">
-              <Link to="/about" className="portfolio-action-link">Explore my skills <span aria-hidden="true">→</span></Link>
-              <Link to="/contact" className="portfolio-action-link">Contact me <span aria-hidden="true">↗</span></Link>
+
+        <section className="portfolio-resume-section">
+          <h2>Professional Summary</h2>
+          <p>
+            Mobile Application Developer at Shapoorji Pallonji Finance Private Limited,
+            with professional experience beginning in July 2021. Focused on mobile and
+            frontend application development and building user-focused digital experiences.
+          </p>
+        </section>
+
+        <section className="portfolio-resume-section">
+          <h2>Professional Experience</h2>
+          {worktimeline.map((role) => (
+            <article className="portfolio-experience" key={role.where}>
+              <h3>{role.jobtitle}</h3>
+              <p className="portfolio-company">{role.where}</p>
+              <p className="portfolio-date">{role.date}</p>
+            </article>
+          ))}
+        </section>
+
+        <section className="portfolio-resume-section">
+          <h2>Technical Skills</h2>
+          <ul className="portfolio-skills">
+            {skills.map((skill) => <li key={skill.name}>{skill.name}</li>)}
+          </ul>
+        </section>
+
+        <section className="portfolio-resume-section">
+          <h2>Areas of Focus</h2>
+          <ul className="portfolio-focus-list">
+            <li>Mobile application development with React Native</li>
+            <li>Frontend development with React</li>
+            <li>JavaScript and TypeScript development</li>
+            <li>Application state management with Redux</li>
+            <li>REST API integration</li>
+            <li>Web fundamentals: HTML5 and CSS3</li>
+          </ul>
+        </section>
+
+        <section className="portfolio-resume-section portfolio-work-section">
+          <p className="portfolio-eyebrow">PROJECTS & CASE STUDIES</p>
+          <h2>Selected Work</h2>
+          {dataportfolio.length > 0 ? (
+            <div className="mb-5 po_items_ho">
+              {dataportfolio.map((data, i) => (
+                <article key={data.link && data.link !== "#" ? data.link : i} className="po_item">
+                  {data.img ? <img src={data.img} alt={data.title || data.description || `Project ${i + 1}`} loading="lazy" /> : null}
+                  <div className="content">
+                    {data.title ? <h3>{data.title}</h3> : null}
+                    <p>{data.description}</p>
+                    {data.link && data.link !== "#" ? (
+                      <a href={data.link} target="_blank" rel="noopener noreferrer">View project ↗</a>
+                    ) : null}
+                  </div>
+                </article>
+              ))}
             </div>
-          </section>
-        )}
+          ) : (
+            <p className="portfolio-intro">
+              Project case studies will be added when verified project details and public links are available.
+            </p>
+          )}
+        </section>
+
+        <section className="portfolio-resume-section portfolio-next-step">
+          <h2>Let’s Connect</h2>
+          <p>For professional opportunities or collaboration, get in touch.</p>
+          <Link to="/contact" className="portfolio-action-link">Contact me <span aria-hidden="true">↗</span></Link>
+        </section>
       </Container>
     </HelmetProvider>
   );
