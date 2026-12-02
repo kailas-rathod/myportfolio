@@ -9,6 +9,7 @@ import AppRoutes from "./routes";
 import Headermain from "../header";
 import AnimatedCursor  from "../hooks/AnimatedCursor";
 import "./App.css";
+import "../responsive.css";
 
 function _ScrollToTop(props) {
   const { pathname } = useLocation();
