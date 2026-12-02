@@ -1,16 +1,31 @@
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import "./style.css";
 import { VscGrabber, VscClose } from "react-icons/vsc";
 import { NavLink, Link } from "react-router-dom";
-import { logotext, socialprofils } from "../content_option";
+import { logotext } from "../content_option";
 import Themetoggle from "../components/themetoggle";
 
 const Headermain = () => {
   const [isOpen, setIsOpen] = useState(false);
+  const menuButtonRef = useRef(null);
+
   useEffect(() => {
     document.body.classList.toggle("ovhidden", isOpen);
     return () => document.body.classList.remove("ovhidden");
   }, [isOpen]);
+
+  useEffect(() => {
+    if (!isOpen) return undefined;
+    const handleKeyDown = (event) => {
+      if (event.key === "Escape") {
+        setIsOpen(false);
+        menuButtonRef.current?.focus();
+      }
+    };
+    document.addEventListener("keydown", handleKeyDown);
+    return () => document.removeEventListener("keydown", handleKeyDown);
+  }, [isOpen]);
+
   const closeMenu = () => setIsOpen(false);
 
   return (
@@ -27,8 +42,8 @@ const Headermain = () => {
           <div className="reference-header-actions">
             <Themetoggle />
             <Link to="/contact" className="reference-header-cta" onClick={closeMenu}>Let’s Talk <span>→</span></Link>
-            <button className="reference-menu-button" type="button" onClick={() => setIsOpen((open) => !open)} aria-label={isOpen ? "Close navigation menu" : "Open navigation menu"} aria-expanded={isOpen} aria-controls="site-navigation">
-              {isOpen ? <VscClose /> : <VscGrabber />}
+            <button ref={menuButtonRef} className="reference-menu-button" type="button" onClick={() => setIsOpen((open) => !open)} aria-label={isOpen ? "Close navigation menu" : "Open navigation menu"} aria-expanded={isOpen} aria-controls="site-navigation">
+              {isOpen ? <VscClose aria-hidden="true" /> : <VscGrabber aria-hidden="true" />}
             </button>
           </div>
         </div>
