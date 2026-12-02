@@ -11,31 +11,46 @@ export const ContactUs = () => {
   const [formData, setFormData] = useState(initialForm);
   const [status, setStatus] = useState({ loading: false, show: false, message: "", variant: "success" });
 
-  const handleChange = (event) => setFormData(current => ({ ...current, [event.target.name]: event.target.value }));
+  const handleChange = (event) => {
+    const { name, value } = event.target;
+    setFormData((current) => ({ ...current, [name]: value }));
+  };
 
   const handleSubmit = async (event) => {
     event.preventDefault();
-    if (status.loading) return;
-    // Quiet honeypot: ordinary visitors never see or fill this field.
-    if (formData.website) return;
+    if (status.loading || formData.website) return;
+
+    const name = formData.name.trim();
+    const email = formData.email.trim();
+    const message = formData.message.trim();
+
+    if (!name || !email || !message) {
+      setStatus({ loading: false, show: true, variant: "danger", message: "Please complete all fields before sending." });
+      return;
+    }
 
     const serviceId = process.env.REACT_APP_EMAILJS_SERVICE_ID;
     const templateId = process.env.REACT_APP_EMAILJS_TEMPLATE_ID;
     const publicKey = process.env.REACT_APP_EMAILJS_PUBLIC_KEY;
 
+    // EmailJS is optional: without credentials, use the visitor's email app
+    // rather than silently leaving the contact form unusable.
     if (!serviceId || !templateId || !publicKey) {
-      setStatus({ loading: false, show: true, variant: "danger", message: "The contact form is not configured yet. Please email me directly." });
+      const subject = encodeURIComponent(`Portfolio message from ${name}`);
+      const body = encodeURIComponent(`Name: ${name}\nEmail: ${email}\n\n${message}`);
+      window.location.href = `mailto:${contactConfig.YOUR_EMAIL}?subject=${subject}&body=${body}`;
+      setStatus({ loading: false, show: true, variant: "info", message: "Your email app should open with your message ready to send. If it does not, email me directly using the address shown here." });
       return;
     }
 
     setStatus({ loading: true, show: false, message: "", variant: "success" });
     try {
       await emailjs.send(serviceId, templateId, {
-        from_name: formData.name.trim(),
-        reply_to: formData.email.trim(),
-        user_email: formData.email.trim(),
+        from_name: name,
+        reply_to: email,
+        user_email: email,
         to_name: contactConfig.YOUR_EMAIL,
-        message: formData.message.trim(),
+        message,
       }, publicKey);
       setFormData(initialForm);
       setStatus({ loading: false, show: true, variant: "success", message: "Thanks for your message. I’ll get back to you soon." });
@@ -51,7 +66,7 @@ export const ContactUs = () => {
         <Row className="mb-5 mt-3 pt-md-3"><Col lg="8"><h1 className="display-4 mb-4">Contact Me</h1><hr className="t_border my-4 ml-0 text-left" /></Col></Row>
         <Row className="sec_sp">
           <Col lg="12">
-            <Alert variant={status.variant} className={`rounded-0 co_alert ${status.show ? "d-block" : "d-none"}`} onClose={() => setStatus(current => ({ ...current, show: false }))} dismissible role="status">
+            <Alert variant={status.variant} className={`rounded-0 co_alert ${status.show ? "d-block" : "d-none"}`} onClose={() => setStatus((current) => ({ ...current, show: false }))} dismissible role="status">
               <p className="my-0">{status.message}</p>
             </Alert>
           </Col>
