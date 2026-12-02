@@ -95,8 +95,12 @@ export const Portfolio = () => {
             </div>
           ) : (
             <p className="portfolio-intro">
-              Project case studies will be added when verified project details and public links are available.
+              I’m keeping this section accurate rather than listing sample or unverified work.
+              Explore my public GitHub profile for repositories and code that are available to review.
             </p>
+            <a className="portfolio-action-link" href="https://github.com/kailas-rathod" target="_blank" rel="noopener noreferrer">
+              Explore GitHub repositories <span aria-hidden="true">↗</span>
+            </a>
           )}
         </section>
 
