@@ -7,9 +7,7 @@ const meta = {
 
 const introdata = {
   title: "Kailas Rathod",
-  animated: { first: "Mobile Application Developer", second: "React Native Developer", third: "Frontend Engineer" },
   description: "I build thoughtful mobile and web experiences with React Native, React, JavaScript, and TypeScript. I care about clean architecture, useful interfaces, and reliable integrations.",
-  your_img_url: "",
 };
 
 const dataabout = {
@@ -35,20 +33,7 @@ const services = [
   { title: "API integration", description: "Connecting application experiences to backend services with a focus on clear data flows and dependable user feedback." },
 ];
 
-const dataportfolio = [
-  { img: "https://picsum.photos/400/?grayscale", description: "The wisdom of life consists in the elimination of non-essentials.", link: "#" },
-  { img: "https://picsum.photos/400/800/?grayscale", description: "The wisdom of life consists in the elimination of non-essentials.", link: "#" },
-  { img: "https://picsum.photos/400/?grayscale", description: "The wisdom of life consists in the elimination of non-essentials.", link: "#" },
-  { img: "https://picsum.photos/400/600/?grayscale", description: "The wisdom of life consists in the elimination of non-essentials.", link: "#" },
-  { img: "https://picsum.photos/400/300/?grayscale", description: "The wisdom of life consists in the elimination of non-essentials.", link: "#" },
-  { img: "https://picsum.photos/400/700/?grayscale", description: "The wisdom of life consists in the elimination of non-essentials.", link: "#" },
-  { img: "https://picsum.photos/400/600/?grayscale", description: "The wisdom of life consists in the elimination of non-essentials.", link: "#" },
-  { img: "https://picsum.photos/400/300/?grayscale", description: "The wisdom of life consists in the elimination of non-essentials.", link: "#" },
-  { img: "https://picsum.photos/400/?grayscale", description: "The wisdom of life consists in the elimination of non-essentials.", link: "#" },
-  { img: "https://picsum.photos/400/550/?grayscale", description: "The wisdom of life consists in the elimination of non-essentials.", link: "#" },
-  { img: "https://picsum.photos/400/?grayscale", description: "The wisdom of life consists in the elimination of non-essentials.", link: "#" },
-  { img: "https://picsum.photos/400/700/?grayscale", description: "The wisdom of life consists in the elimination of non-essentials.", link: "#" },
-];
+const dataportfolio = [];
 
 const contactConfig = {
   YOUR_EMAIL: "kailas.rathod@yahoo.com",
