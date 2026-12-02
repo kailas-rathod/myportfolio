@@ -68,7 +68,7 @@ export const Home = () => {
                 <p className="pro-code-indent"><span className="pro-code-key">mindset</span>: <span className="pro-code-string">"Build with purpose"</span></p>
                 <p>{"};"}</p>
               </div>
-              <div className="pro-code-footer"><span className="pro-status-dot" /> Available for meaningful opportunities</div>
+              <div className="pro-code-footer"><span className="pro-status-dot" /> Building user-focused applications</div>
             </div>
             <div className="pro-floating-tag">5+ years in software development</div>
           </div>
