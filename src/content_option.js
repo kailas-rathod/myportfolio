@@ -15,7 +15,13 @@ const dataabout = {
   aboutme: "I’m a mobile application developer with 5+ years of professional experience, having started my career in July 2021. I work with React Native, React, Redux, JavaScript, TypeScript, HTML, CSS, and REST API integration to build user-focused mobile and web experiences. I enjoy turning product requirements into maintainable interfaces, collaborating to solve engineering problems, and continuously improving the quality, usability, and reliability of the software I build.",
 };
 
-const worktimeline = [];
+const worktimeline = [
+  {
+    jobtitle: "Professional experience",
+    where: "Shapoorji Pallonji Finance Private Limited",
+    date: "July 2021 – Present",
+  },
+];
 
 const skills = [
   { name: "React Native", value: 90 },
