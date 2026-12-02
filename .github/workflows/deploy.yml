@@ -33,6 +33,10 @@ jobs:
         env:
           CI: "false"
 
+      # GitHub Pages serves 404.html for client-side routes such as /portfolio.
+      - name: Preserve React Router routes on GitHub Pages
+        run: cp build/index.html build/404.html
+
       - name: Publish build to gh-pages
         uses: peaceiris/actions-gh-pages@v4
         with:
