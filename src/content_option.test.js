@@ -1,4 +1,4 @@
-import { achievements, contactConfig, skills, socialprofils, worktimeline } from "./content_option";
+import { achievements, contactConfig, dataportfolio, skills, socialprofils, worktimeline } from "./content_option";
 
 describe("portfolio content quality", () => {
   test("uses the confirmed professional role and employer", () => {
@@ -41,5 +41,16 @@ describe("portfolio content quality", () => {
 
   test("does not expose an unconfirmed phone number", () => {
     expect(contactConfig.YOUR_FONE).toBeUndefined();
+  });
+
+  test("keeps the home and portfolio project showcase grounded in the same source records", () => {
+    expect(dataportfolio).toHaveLength(3);
+    dataportfolio.forEach((project) => {
+      expect(project.title).toBeTruthy();
+      expect(project.description).toBeTruthy();
+      expect(project.tags.length).toBeGreaterThan(0);
+      expect(project.link).toMatch(/^https:\/\//);
+      expect(project.linkLabel).toBeTruthy();
+    });
   });
 });
