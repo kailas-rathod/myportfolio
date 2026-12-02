@@ -40,3 +40,53 @@
         max-width: 1140px;
     }
 }
+
+/* Global emerald wave footer — shared by all existing portfolio pages. */
+.site-footer {
+  position: relative;
+  margin-top: 54px;
+  padding: 0 0 28px;
+  overflow: hidden;
+  background: linear-gradient(135deg, #0c2921, #102c24 58%, #075b43);
+  color: #e8fff4;
+}
+.site-footer-wave {
+  display: block;
+  width: 100%;
+  height: clamp(44px, 7vw, 86px);
+  margin-top: -1px;
+  fill: var(--bg-color);
+}
+.site-footer-inner {
+  width: min(1140px, calc(100% - 40px));
+  margin: 0 auto;
+  padding: 14px 0 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  text-align: center;
+}
+.site-footer-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  color: #69e8b7;
+  font-size: 24px;
+  font-weight: 900;
+  letter-spacing: -.06em;
+}
+.site-footer-brand span {
+  color: #f0fff8;
+  font-size: 14px;
+  letter-spacing: 0;
+}
+.site-footer-inner p { margin: 0; color: #c2d8ce; font-size: 12px; }
+.site-footer-links { display: flex; flex-wrap: wrap; justify-content: center; gap: 20px; }
+.site-footer-links a { color: #d5eee3; font-size: 12px; font-weight: 700; }
+.site-footer-links a:hover, .site-footer-links a:focus-visible { color: #69e8b7; }
+.site-footer-inner small { color: #a9c8ba; font-size: 10px; }
+@media (max-width: 600px) {
+  .site-footer { margin-top: 34px; padding-bottom: 24px; }
+  .site-footer-inner { width: calc(100% - 32px); }
+}
