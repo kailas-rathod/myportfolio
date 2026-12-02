@@ -7,7 +7,6 @@ import { FaGithub, FaLinkedinIn, FaEnvelope, FaMapMarkerAlt, FaBriefcase, FaArro
 import { SiReact, SiJavascript, SiTypescript, SiRedux, SiHtml5, SiCss3 } from "react-icons/si";
 import { achievements, dataportfolio, meta, skills, socialprofils, worktimeline, contactConfig } from "../../content_option";
 
-const asset = (name) => `${process.env.PUBLIC_URL || ""}/assets/${name}`;
 const initialForm = { name: "", email: "", message: "", website: "" };
 
 const skillIcons = {
