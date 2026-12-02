@@ -102,3 +102,14 @@
 @media (prefers-reduced-motion: reduce) {
   .pro-button, .pro-focus-card { transition: none; }
 }
+
+
+[data-theme="light"] .professional-home .pro-proof-row,
+[data-theme="light"] .professional-home .pro-focus-card,
+[data-theme="light"] .professional-home .pro-stack-section { border-color: var(--border-color); }
+[data-theme="light"] .professional-home .pro-button-secondary { border-color: var(--border-color); }
+[data-theme="light"] .professional-home .pro-button-secondary:hover { border-color: var(--accent-color); }
+[data-theme="light"] .professional-home .pro-social-links a,
+[data-theme="light"] .professional-home .pro-text-link { color: var(--muted-color); }
+[data-theme="light"] .professional-home .pro-social-links a:hover,
+[data-theme="light"] .professional-home .pro-text-link:hover { color: var(--accent-color); }
