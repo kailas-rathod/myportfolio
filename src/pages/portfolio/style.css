@@ -217,3 +217,55 @@
   .po_item { transition: none; }
   .po_item:hover { transform: none; }
 }
+
+/* Interactive mobile app preview — contained within the existing Portfolio page. */
+.portfolio-app-showcase{max-width:none}
+.portfolio-app-intro{max-width:760px;margin:0 0 22px;color:var(--muted-color);font-size:14px;line-height:1.75}
+.portfolio-app-layout{display:grid;grid-template-columns:minmax(260px,.8fr) minmax(0,1.2fr);align-items:center;gap:clamp(28px,7vw,90px);max-width:880px;padding:12px 0 8px}
+.portfolio-phone{width:min(100%,280px);margin:0 auto;padding:9px;border:2px solid #34413c;border-radius:34px;background:#090f0d;box-shadow:0 22px 55px rgba(0,0,0,.28)}
+.portfolio-phone-camera{height:17px;display:flex;justify-content:center;align-items:flex-start}
+.portfolio-phone-camera span{width:64px;height:9px;border-radius:0 0 9px 9px;background:#090f0d}
+.portfolio-phone-screen{min-height:465px;position:relative;overflow:hidden;padding:8px 13px 54px;border-radius:25px;background:#f3f7f4;color:#14251e;font-family:Inter,Arial,sans-serif}
+.portfolio-app-status,.portfolio-app-top{display:flex;align-items:center;justify-content:space-between}
+.portfolio-app-status{font-size:8px;font-weight:800}
+.portfolio-app-top{margin-top:17px;color:#167e5e;font-size:9px;font-weight:900;letter-spacing:.12em}
+.portfolio-app-top b,.portfolio-app-avatar{display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:#d9f5e8;color:#087b55;font-size:10px;font-weight:900}
+.portfolio-app-welcome{margin:22px 0 15px}
+.portfolio-app-welcome small,.portfolio-app-section-title{font-size:7px;letter-spacing:.14em;color:#6d8177;font-weight:900}
+.portfolio-app-welcome h3{margin:7px 0;font-size:25px;line-height:1.04;letter-spacing:-.06em;color:#12261c}
+.portfolio-app-welcome h3 em{font-style:normal;color:#0c9b6c}
+.portfolio-app-welcome p{margin:0;color:#718078;font-size:9px}
+.portfolio-app-progress{padding:11px;border-radius:11px;background:#e4f4eb}
+.portfolio-app-progress>div{display:flex;justify-content:space-between;font-size:7px;color:#547064;font-weight:850}
+.portfolio-app-progress strong{color:#087b55;font-size:10px}
+.portfolio-app-progress i{display:block;height:5px;margin-top:8px;border-radius:9px;background:#c5dfd1}
+.portfolio-app-progress i b{display:block;width:75%;height:100%;border-radius:9px;background:#0da675}
+.portfolio-app-preview-card{display:flex;align-items:center;gap:9px;margin:12px 0;padding:10px;border:1px solid #e1eae4;border-radius:11px;background:#fff}
+.portfolio-app-preview-card>div:nth-child(2){display:grid;gap:3px;min-width:0}
+.portfolio-app-preview-card strong{font-size:9px;color:#183328}
+.portfolio-app-preview-card span{font-size:7px;color:#728078}
+.portfolio-app-preview-card>b{margin-left:auto;color:#0b9b6c}
+.portfolio-app-section-title{margin:17px 0 8px}
+.portfolio-app-resume{display:flex;align-items:center;gap:9px;padding:11px;border-radius:10px;background:#fff;border:1px solid #e1eae4}
+.portfolio-app-resume>span{font-size:19px;color:#0b9b6c}
+.portfolio-app-resume>div{display:grid;gap:4px}
+.portfolio-app-resume strong{font-size:8px;color:#183328}
+.portfolio-app-resume small{font-size:7px;color:#718078}
+.portfolio-app-resume>b{margin-left:auto;color:#0b9b6c}
+.portfolio-app-tabs{position:absolute;bottom:0;left:0;right:0;display:grid;grid-template-columns:repeat(3,1fr);padding:8px 5px 9px;border-top:1px solid #e2eae5;background:#fff}
+.portfolio-app-tabs button{display:grid;gap:3px;justify-items:center;border:0;background:transparent;color:#829188;font-size:13px}
+.portfolio-app-tabs button.active{color:#07966a}
+.portfolio-app-tabs small{font-size:7px;font-weight:750}
+.portfolio-app-details{max-width:470px}
+.portfolio-app-chip{display:inline-flex;padding:6px 10px;border:1px solid var(--border-color);border-radius:99px;color:var(--accent-color);font-size:9px;font-weight:850;letter-spacing:.1em}
+.portfolio-app-details h3{margin:14px 0 9px;font-size:clamp(21px,3vw,29px);line-height:1.2;font-weight:800;letter-spacing:-.035em}
+.portfolio-app-details>p{color:var(--muted-color);font-size:14px;line-height:1.75}
+.portfolio-app-features{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:20px 0}
+.portfolio-app-features span{color:var(--text-color);font-size:12px}
+.portfolio-app-features span::first-letter{color:var(--accent-color)}
+.portfolio-app-source{display:inline-flex;align-items:center;gap:9px;padding:11px 15px;border:1px solid var(--accent-color);border-radius:99px;color:var(--accent-color)!important;font-size:12px;font-weight:800;text-decoration:none!important}
+.portfolio-app-source:hover{background:var(--accent-color);color:#06271c!important}
+.portfolio-app-details .portfolio-app-note{margin-top:14px;font-size:11px;line-height:1.55}
+.portfolio-app-showcase button:focus-visible{outline:2px solid #0da675;outline-offset:3px}
+@media(max-width:767px){.portfolio-app-layout{grid-template-columns:1fr;gap:28px}.portfolio-phone{width:min(100%,270px)}.portfolio-app-details{max-width:none}.portfolio-app-features{gap:9px}.portfolio-app-details h3{font-size:23px}}
+@media(prefers-reduced-motion:reduce){.portfolio-app-source{transition:none}}
