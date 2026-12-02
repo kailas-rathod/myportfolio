@@ -2,7 +2,7 @@ const logotext = "Kailas Rathod";
 
 const meta = {
   title: "Kailas Rathod | Mobile Application Developer",
-  description: "Kailas Rathod is a mobile application developer with 3 years of experience building user-focused applications with React Native, React, JavaScript, TypeScript, and API integrations.",
+  description: "Kailas Rathod is a mobile application developer with 5+ years of experience building user-focused applications with React Native, React, JavaScript, TypeScript, and API integrations.",
 };
 
 const introdata = {
@@ -14,7 +14,7 @@ const introdata = {
 
 const dataabout = {
   title: "A practical, product-minded developer",
-  aboutme: "I’m a mobile application developer with 3 years of experience creating user-focused applications. My day-to-day strengths include React Native, React, Redux, JavaScript, TypeScript, HTML, CSS, API integration, and UI implementation. I enjoy turning product requirements into maintainable interfaces, collaborating to solve problems, and continuously improving the quality of the software I ship.",
+  aboutme: "I’m a mobile application developer with 5+ years of professional experience, having started my career in July 2021. I work with React Native, React, Redux, JavaScript, TypeScript, HTML, CSS, and REST API integration to build user-focused mobile and web experiences. I enjoy turning product requirements into maintainable interfaces, collaborating to solve engineering problems, and continuously improving the quality, usability, and reliability of the software I build.",
 };
 
 const worktimeline = [];
