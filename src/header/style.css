@@ -205,3 +205,22 @@
     margin-right: 10px;
     text-decoration: none;
 }
+
+/* Refined, accessible navigation treatment */
+.site__header { top: 0; padding: 10px 16px; }
+.site__header > div {
+    max-width: 1120px;
+    margin: 0 auto;
+    padding: 0 1.1rem;
+    border: 1px solid rgb(154 169 189 / 16%);
+    border-radius: 8px;
+    background: color-mix(in srgb, var(--bg-color) 88%, transparent);
+    backdrop-filter: blur(18px);
+}
+.nav_ac { background: transparent; font-family: 'Raleway', sans-serif; font-size: 1rem; letter-spacing: .02em; }
+.navbar-brand.nav_ac { font-weight: 700; }
+.menu__button { border-radius: 6px; }
+.bg__menu { background: var(--surface-color); }
+.menu_footer { background: var(--surface-color); border-top: 1px solid rgb(154 169 189 / 18%); }
+.menu_footer a { transition: color .2s ease; }
+.menu_footer a:hover { color: var(--accent-color); }
