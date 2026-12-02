@@ -92,3 +92,9 @@
   .portfolio-eyebrow { color: #333 !important; }
   .po_item .content { position: static; min-height: 0; background: none; color: #111; }
 }
+
+.portfolio-achievements{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:0 0 10px}
+.portfolio-achievement{display:flex;flex-direction:column;gap:5px;padding:18px 20px;border:1px solid var(--border-color);border-radius:10px;background:var(--surface-color)}
+.portfolio-achievement strong{color:var(--accent-color);font-size:30px;font-weight:850;line-height:1}
+.portfolio-achievement span{color:var(--muted-color);font-size:12px;font-weight:650}
+@media(max-width:560px){.portfolio-achievements{grid-template-columns:1fr;gap:9px}.portfolio-achievement{padding:14px 16px;flex-direction:row;align-items:center;justify-content:space-between;gap:12px}.portfolio-achievement span{text-align:right}}
