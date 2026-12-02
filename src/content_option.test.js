@@ -1,0 +1,37 @@
+import { contactConfig, skills, socialprofils, worktimeline } from "./content_option";
+
+describe("portfolio content quality", () => {
+  test("uses the confirmed professional role and employer", () => {
+    expect(worktimeline).toEqual([
+      expect.objectContaining({
+        jobtitle: "Mobile Application Developer",
+        where: "Shapoorji Pallonji Finance Private Limited",
+        date: "July 2021 – Present",
+      }),
+    ]);
+  });
+
+  test("includes the confirmed technical skills", () => {
+    const skillNames = skills.map((skill) => skill.name);
+    expect(skillNames).toEqual(
+      expect.arrayContaining([
+        "React Native",
+        "React",
+        "JavaScript",
+        "TypeScript",
+        "Redux",
+        "REST API Integration",
+      ])
+    );
+  });
+
+  test("publishes the confirmed email and professional profiles", () => {
+    expect(contactConfig.YOUR_EMAIL).toBe("kailas.rathod@yahoo.com");
+    expect(socialprofils.github).toBe("https://github.com/kailas-rathod");
+    expect(socialprofils.linkedin).toBe("https://linkedin.com/in/kailas-rathod");
+  });
+
+  test("does not expose an unconfirmed phone number", () => {
+    expect(contactConfig.YOUR_FONE).toBeUndefined();
+  });
+});

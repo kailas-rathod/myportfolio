@@ -44,7 +44,6 @@ const dataportfolio = [];
 
 const contactConfig = {
   YOUR_EMAIL: "kailas.rathod@yahoo.com",
-  YOUR_FONE: "7888289898",
   description: "I’m open to discussing mobile and frontend engineering opportunities, collaborations, and interesting product ideas.",
 };
 
