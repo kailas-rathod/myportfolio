@@ -5,6 +5,9 @@ import { MemoryRouter } from "react-router-dom";
 import Headermain from "./index";
 
 describe("mobile navigation accessibility", () => {
+  beforeAll(() => {
+    global.IS_REACT_ACT_ENVIRONMENT = true;
+  });
   let container;
   let root;
 
@@ -37,7 +40,7 @@ describe("mobile navigation accessibility", () => {
       document.dispatchEvent(new KeyboardEvent("keydown", { key: "Escape" }));
     });
 
-    expect(menuButton).toHaveAttribute("aria-expanded", "false");
+    expect(menuButton.getAttribute("aria-expanded")).toBe("false");
     expect(container.querySelector("#site-navigation").classList.contains("is-open")).toBe(false);
   });
 });
