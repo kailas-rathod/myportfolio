@@ -7,7 +7,7 @@ import { dataabout, meta, worktimeline, skills, services } from "../../content_o
 export const About = () => {
   return (
     <HelmetProvider>
-      <Container className="About-header">
+      <Container className="About-header about-reference">
         <Helmet>
           <meta charSet="utf-8" />
           <title>About | {meta.title}</title>
@@ -15,48 +15,69 @@ export const About = () => {
         </Helmet>
         <Row className="mb-5 mt-3 pt-md-3">
           <Col lg="8">
+            <p className="about-eyebrow">PROFILE</p>
             <h1 className="display-4 mb-4">About me</h1>
             <hr className="t_border my-4 ml-0 text-left" />
           </Col>
         </Row>
-        <Row className="sec_sp">
-          <Col lg="5"><h3 className="color_sec py-4">{dataabout.title}</h3></Col>
-          <Col lg="7" className="d-flex align-items-center"><div><p>{dataabout.aboutme}</p></div></Col>
+        <Row className="about-intro-row">
+          <Col lg="5"><h2 className="about-section-lead">{dataabout.title}</h2></Col>
+          <Col lg="7" className="d-flex align-items-center"><p className="about-body-copy">{dataabout.aboutme}</p></Col>
         </Row>
+
         {worktimeline.length > 0 && (
-          <Row className="sec_sp">
-            <Col lg="5"><h3 className="color_sec py-4">Professional experience</h3></Col>
-            <Col lg="7">
-              {worktimeline.map((data, i) => (
-                <article className="service_ py-4" key={i}>
-                  <h5 className="service__title">{data.where}</h5>
-                  <p className="service_desc">{data.jobtitle} · {data.date}</p>
-                </article>
-              ))}
-            </Col>
-          </Row>
-        )}
-        <Row className="sec_sp">
-          <Col lg="5"><h3 className="color_sec py-4">Technical skills</h3></Col>
-          <Col lg="7">
-            <div className="d-flex flex-wrap" style={{ gap: "0.65rem" }}>
-              {skills.map((data) => (
-                <span className="badge rounded-pill border px-3 py-2" key={data.name}>{data.name}</span>
-              ))}
+          <section className="about-section" aria-labelledby="experience-heading">
+            <div className="about-section-heading">
+              <p className="about-eyebrow">CAREER JOURNEY</p>
+              <h2 id="experience-heading">Professional experience</h2>
             </div>
-          </Col>
-        </Row>
-        <Row className="sec_sp">
-          <Col lg="5"><h3 className="color_sec py-4">What I work on</h3></Col>
-          <Col lg="7">
-            {services.map((data, i) => (
-              <div className="service_ py-4" key={i}>
-                <h5 className="service__title">{data.title}</h5>
-                <p className="service_desc">{data.description}</p>
-              </div>
+            <ol className="experience-timeline">
+              {worktimeline.map((role) => (
+                <li className="experience-timeline-item" key={role.where + role.date}>
+                  <span className="experience-timeline-marker" aria-hidden="true" />
+                  <article className="experience-card">
+                    <p className="experience-date">{role.date}</p>
+                    <h3>{role.jobtitle}</h3>
+                    <p className="experience-company">{role.where}</p>
+                    <span className="experience-current"><span aria-hidden="true" /> Professional experience</span>
+                  </article>
+                </li>
+              ))}
+            </ol>
+          </section>
+        )}
+
+        <section className="about-section" aria-labelledby="skills-heading">
+          <div className="about-section-heading">
+            <p className="about-eyebrow">TECH STACK</p>
+            <h2 id="skills-heading">Technical skills</h2>
+            <p>Tools and technologies used across mobile and frontend development.</p>
+          </div>
+          <div className="about-skill-grid">
+            {skills.map((skill, index) => (
+              <article className="about-skill-card" key={skill.name}>
+                <span className="about-skill-index">{String(index + 1).padStart(2, "0")}</span>
+                <h3>{skill.name}</h3>
+                <span className="about-skill-indicator" aria-hidden="true" />
+              </article>
             ))}
-          </Col>
-        </Row>
+          </div>
+        </section>
+
+        <section className="about-section about-focus-section" aria-labelledby="focus-heading">
+          <div className="about-section-heading">
+            <p className="about-eyebrow">CAPABILITIES</p>
+            <h2 id="focus-heading">What I work on</h2>
+          </div>
+          <div className="about-focus-grid">
+            {services.map((service) => (
+              <article className="about-focus-card" key={service.title}>
+                <h3>{service.title}</h3>
+                <p>{service.description}</p>
+              </article>
+            ))}
+          </div>
+        </section>
       </Container>
     </HelmetProvider>
   );
