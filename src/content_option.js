@@ -46,7 +46,41 @@ const services = [
   { title: "API integration", description: "REST API integration for mobile and web applications." },
 ];
 
-const dataportfolio = [];
+const dataportfolio = [
+  {
+    kind: "React Native · Personal project",
+    title: "Resume Builder Mobile App",
+    description: "A React Native resume-builder codebase with Realm data models for resumes, experience, education, and certifications, plus profile-photo selection and template-based views.",
+    tags: ["React Native", "TypeScript", "Realm", "React Native Paper"],
+    link: "https://github.com/kailas-rathod/portfolio",
+    linkLabel: "View source repository",
+    visual: "resume",
+    symbol: "▤",
+    visualLabel: "RESUME BUILDER",
+  },
+  {
+    kind: "React Native · Firebase integration",
+    title: "Push Notification Permission Module",
+    description: "A focused React Native module that requests Firebase Cloud Messaging permission, retrieves an FCM token when enabled, and guides users to device settings when permission is declined.",
+    tags: ["React Native", "Firebase", "FCM", "Permissions"],
+    link: "https://github.com/kailas-rathod/Mynotes/blob/main/Notification.js",
+    linkLabel: "View source file",
+    visual: "notifications",
+    symbol: "⌁",
+    visualLabel: "PUSH NOTIFICATIONS",
+  },
+  {
+    kind: "Career highlight · Professional delivery",
+    title: "30+ Live Applications",
+    description: "Built 30+ applications that are live and worked on 17+ projects. Proprietary employer and client project names are intentionally not disclosed in this public portfolio.",
+    tags: ["Mobile applications", "React Native", "REST APIs"],
+    link: "https://linkedin.com/in/kailas-rathod",
+    linkLabel: "View professional profile",
+    visual: "delivery",
+    symbol: "30+",
+    visualLabel: "APPLICATIONS LIVE",
+  },
+];
 
 const contactConfig = {
   YOUR_EMAIL: "kailas.rathod@yahoo.com",
