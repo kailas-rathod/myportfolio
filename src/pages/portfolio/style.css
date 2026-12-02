@@ -78,3 +78,19 @@
 .po_item .content a:hover {
     text-decoration: none;
 }
+
+.professional-portfolio { padding-bottom: 55px; }
+.portfolio-eyebrow { margin: 0 0 14px; color: #b6f09c; font: 700 11px/1.4 'Raleway', sans-serif; letter-spacing: .18em; }
+.portfolio-intro { max-width: 620px; color: var(--text-color); opacity: .72; font-size: 15px; line-height: 1.8; }
+.portfolio-empty { max-width: 850px; margin: 10px 0 65px; padding: clamp(28px, 6vw, 64px); border: 1px solid rgba(255,255,255,.14); border-radius: 8px; background: linear-gradient(135deg, rgba(182,240,156,.08), rgba(255,255,255,.025)); }
+.portfolio-empty-index { color: #b6f09c; font: 700 10px 'Raleway', sans-serif; letter-spacing: .16em; }
+.portfolio-empty h2 { max-width: 620px; margin: 28px 0 15px; font: 700 clamp(30px, 4vw, 46px)/1.15 'Raleway', sans-serif; letter-spacing: -.04em; }
+.portfolio-empty p { max-width: 600px; color: var(--text-color); opacity: .7; font-size: 14px; line-height: 1.85; }
+.portfolio-empty-actions { display: flex; flex-wrap: wrap; gap: 25px; margin-top: 28px; }
+.portfolio-action-link { color: #b6f09c !important; font-size: 13px; font-weight: 700; text-decoration: none; }
+.portfolio-action-link:hover { text-decoration: underline; }
+.po_item img { display: block; width: 100%; height: auto; object-fit: cover; }
+@media (max-width: 576px) {
+  .portfolio-empty { margin-bottom: 35px; }
+  .portfolio-empty-actions { flex-direction: column; gap: 15px; }
+}
