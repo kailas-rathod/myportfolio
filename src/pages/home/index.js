@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import * as emailjs from "emailjs-com";
 import "./style.css";
 import { Helmet, HelmetProvider } from "react-helmet-async";
@@ -23,6 +23,14 @@ const skillIcons = {
 export const Home = () => {
   const [form, setForm] = useState(initialForm);
   const [status, setStatus] = useState({ loading: false, message: "", type: "" });
+  const [appPreviewOpen, setAppPreviewOpen] = useState(false);
+
+  useEffect(() => {
+    if (!appPreviewOpen) return undefined;
+    const closeOnEscape = (event) => { if (event.key === "Escape") setAppPreviewOpen(false); };
+    document.addEventListener("keydown", closeOnEscape);
+    return () => document.removeEventListener("keydown", closeOnEscape);
+  }, [appPreviewOpen]);
 
   const updateForm = (event) => setForm((current) => ({ ...current, [event.target.name]: event.target.value }));
 
@@ -75,7 +83,7 @@ export const Home = () => {
               <h2>Mobile Application Developer | 5+ Years of Experience</h2>
               <p>Passionate about building scalable and user-friendly mobile applications with modern technologies.</p>
               <div className="ph-actions">
-                <Link className="ph-button ph-primary" to="/portfolio">View My Work <FaArrowRight /></Link>
+                <button className="ph-button ph-primary ph-view-app" type="button" onClick={() => setAppPreviewOpen(true)}>View in App <FaArrowRight /></button>
                 <Link className="ph-button ph-outline" to="/contact"><FaEnvelope /> Contact Me</Link>
               </div>
               <div className="ph-socials">
@@ -86,7 +94,10 @@ export const Home = () => {
             </div>
             <div className="ph-portrait-wrap">
               <div className="ph-portrait-glow" />
-              <div className="ph-portrait-placeholder" role="img" aria-label="Developer illustration placeholder"><div className="ph-code-card"><span>const developer</span><code>role: "Mobile Developer"</code><code>stack: ["React Native", "React"]</code></div></div>
+              <div className="ph-device-hint">LIVE PORTFOLIO PREVIEW</div>
+              <div className="ph-iphone" role="button" tabIndex={0} aria-label="Open interactive portfolio app preview" onClick={() => setAppPreviewOpen(true)} onKeyDown={(event) => { if (event.key === "Enter" || event.key === " ") { event.preventDefault(); setAppPreviewOpen(true); } }}>
+                <div className="ph-iphone-frame"><div className="ph-iphone-island" /><div className="ph-iphone-screen"><iframe src="/portfolio?preview=1" title="Live portfolio preview inside iPhone mockup" tabIndex={-1} loading="lazy" /></div></div>
+              </div>
             </div>
           </div>
         </section>
@@ -160,6 +171,14 @@ export const Home = () => {
             </form>
           </div>
         </section>
+        {appPreviewOpen && (
+          <div className="ph-app-modal-backdrop" role="presentation" onMouseDown={(event) => { if (event.target === event.currentTarget) setAppPreviewOpen(false); }}>
+            <section className="ph-app-modal" role="dialog" aria-modal="true" aria-labelledby="ph-app-modal-title">
+              <header className="ph-app-modal-header"><div><span>INTERACTIVE EXPERIENCE</span><h2 id="ph-app-modal-title">Kailas Rathod — Portfolio App</h2></div><button type="button" className="ph-app-modal-close" onClick={() => setAppPreviewOpen(false)} aria-label="Close app preview">×</button></header>
+              <div className="ph-app-modal-content"><iframe src="/portfolio?preview=1" title="Interactive portfolio app preview" /></div>
+            </section>
+          </div>
+        )}
       </main>
     </HelmetProvider>
   );
