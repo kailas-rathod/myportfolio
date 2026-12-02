@@ -70,12 +70,12 @@ export const Home = () => {
               </div>
               <div className="pro-code-footer"><span className="pro-status-dot" /> Available for meaningful opportunities</div>
             </div>
-            <div className="pro-floating-tag">3+ years building software</div>
+            <div className="pro-floating-tag">5+ years in software development</div>
           </div>
         </section>
 
         <section className="pro-proof-row" aria-label="Professional overview">
-          <div><strong>3+ years</strong><span>Development experience</span></div>
+          <div><strong>5+ years</strong><span>Development experience</span></div>
           <div><strong>Mobile first</strong><span>React Native applications</span></div>
           <div><strong>End to end</strong><span>UI, state & API integration</span></div>
         </section>
