@@ -89,32 +89,28 @@ export const Portfolio = () => {
         <section className="portfolio-resume-section portfolio-work-section">
           <p className="portfolio-eyebrow">PROJECTS & CASE STUDIES</p>
           <h2>Selected Work</h2>
-          {dataportfolio.length > 0 ? (
-            <div className="mb-5 po_items_ho">
-              {dataportfolio.map((data, i) => (
-                <article key={data.link && data.link !== "#" ? data.link : i} className="po_item">
-                  {data.img ? <img src={data.img} alt={data.title || data.description || `Project ${i + 1}`} loading="lazy" /> : null}
-                  <div className="content">
-                    {data.title ? <h3>{data.title}</h3> : null}
-                    <p>{data.description}</p>
-                    {data.link && data.link !== "#" ? (
-                      <a href={data.link} target="_blank" rel="noopener noreferrer">View project ↗</a>
-                    ) : null}
-                  </div>
-                </article>
-              ))}
-            </div>
-          ) : (
-            <>
-              <p className="portfolio-intro">
-                I’m keeping this section accurate rather than listing sample or unverified work.
-                Explore my public GitHub profile for repositories and code that are available to review.
-              </p>
-              <a className="portfolio-action-link" href="https://github.com/kailas-rathod" target="_blank" rel="noopener noreferrer">
-                Explore GitHub repositories <span aria-hidden="true">↗</span>
-              </a>
-            </>
-          )}
+          <div className="mb-5 po_items_ho">
+            {dataportfolio.map((data) => (
+              <article key={data.title} className="po_item">
+                <div className={`project-visual project-visual--${data.visual}`} aria-hidden="true">
+                  <span className="project-visual-mark">{data.symbol}</span>
+                  <span className="project-visual-label">{data.visualLabel}</span>
+                  <span className="project-visual-orbit" />
+                </div>
+                <div className="content">
+                  <p className="project-kind">{data.kind}</p>
+                  <h3>{data.title}</h3>
+                  <p>{data.description}</p>
+                  <ul className="project-tags" aria-label={`Technologies and focus areas for ${data.title}`}>
+                    {data.tags.map((tag) => <li key={tag}>{tag}</li>)}
+                  </ul>
+                  <a href={data.link} target="_blank" rel="noopener noreferrer">
+                    {data.linkLabel} <span aria-hidden="true">↗</span>
+                  </a>
+                </div>
+              </article>
+            ))}
+          </div>
         </section>
 
         <section className="portfolio-resume-section portfolio-next-step">
