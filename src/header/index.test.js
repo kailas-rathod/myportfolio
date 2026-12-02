@@ -28,16 +28,16 @@ describe("mobile navigation accessibility", () => {
 
   test("closes the navigation menu when Escape is pressed", () => {
     const menuButton = container.querySelector(".reference-menu-button");
-    expect(menuButton).toHaveAttribute("aria-expanded", "false");
+    expect(menuButton.getAttribute("aria-expanded")).toBe("false");
 
     act(() => menuButton.click());
-    expect(menuButton).toHaveAttribute("aria-expanded", "true");
+    expect(menuButton.getAttribute("aria-expanded")).toBe("true");
 
     act(() => {
       document.dispatchEvent(new KeyboardEvent("keydown", { key: "Escape" }));
     });
 
     expect(menuButton).toHaveAttribute("aria-expanded", "false");
-    expect(container.querySelector("#site-navigation")).not.toHaveClass("is-open");
+    expect(container.querySelector("#site-navigation").classList.contains("is-open")).toBe(false);
   });
 });
